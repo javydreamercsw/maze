@@ -154,15 +154,20 @@ public class Room implements MapSite
     {
       g.setColor(EXIT_COLOR);
     }
-    if (inroom)
+    if (inroom && w > 0 && h > 0)
     {
       g.setColor(PLAYER_COLOR);
-      //TODO: arrow in proportion to room dimensions.
-      int width = 10;
-      int height = 10;
-      Point p1 = new Point(x + w / 2 - 5, y + h / 2);
-      Point p2 = new Point(p1.x + width, p1.y);
-      Point p3 = new Point(p1.x + (width / 2), p1.y - height);
+      // Use the shorter side so the arrow fits after a quarter turn.
+      int side = Math.min(w, h);
+      if (side < 4)
+      {
+        g.fillRect(center.x, center.y, 1, 1);
+        return;
+      }
+      int size = Math.max(2, side / 4);
+      Point p1 = new Point(center.x - size / 2, center.y);
+      Point p2 = new Point(p1.x + size, center.y);
+      Point p3 = new Point(center.x, center.y - size);
       Point[] points = new Point[]
       {
         p1, p2, p3
